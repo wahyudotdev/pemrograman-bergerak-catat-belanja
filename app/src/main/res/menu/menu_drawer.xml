@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item Navigation Drawer (Sesi 5: 4.4 descendant navigation) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_daftar" android:icon="@drawable/ic_list" android:title="@string/nav_daftar" />
+        <item android:id="@+id/nav_bagikan" android:icon="@drawable/ic_share" android:title="@string/nav_bagikan" />
+        <item android:id="@+id/nav_tentang" android:icon="@drawable/ic_info" android:title="@string/nav_tentang" />
+    </group>
+</menu>

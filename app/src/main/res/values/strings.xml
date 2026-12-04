@@ -1,0 +1,92 @@
+<resources>
+    <string name="app_name">CatatBelanja</string>
+
+    <!-- Judul layar -->
+    <string name="title_form_tambah">Tambah Barang</string>
+    <string name="title_form_edit">Edit Barang</string>
+    <string name="title_detail">Detail Barang</string>
+    <string name="title_about">Tentang Aplikasi</string>
+
+    <!-- Main -->
+    <string name="tab_semua">Semua</string>
+    <string name="tab_belum">Belum Dibeli</string>
+    <string name="tab_sudah">Sudah Dibeli</string>
+    <string name="label_total">Total belanja</string>
+    <string name="label_sisa">Belum dibayar</string>
+    <string name="empty_list">Belum ada barang.\nTekan tombol + untuk menambah.</string>
+    <string name="fab_tambah">Tambah barang</string>
+    <string name="drawer_open">Buka menu navigasi</string>
+    <string name="drawer_close">Tutup menu navigasi</string>
+    <string name="nav_header_title">CatatBelanja</string>
+    <string name="nav_header_subtitle">Pemrograman Bergerak IF702</string>
+    <string name="nav_daftar">Daftar Belanja</string>
+    <string name="nav_bagikan">Bagikan Daftar</string>
+    <string name="nav_tentang">Tentang</string>
+
+    <!-- Menu -->
+    <string name="menu_hapus_dibeli">Hapus yang sudah dibeli</string>
+    <string name="menu_tentang">Tentang</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_hapus">Hapus</string>
+    <string name="menu_salin">Salin nama</string>
+    <string name="menu_cari">Cari online</string>
+
+    <!-- Form -->
+    <string name="hint_nama">Nama barang</string>
+    <string name="hint_harga">Harga satuan (Rp)</string>
+    <string name="hint_jumlah">Jumlah</string>
+    <string name="hint_telepon">No. telepon toko (opsional)</string>
+    <string name="hint_catatan">Catatan (opsional)</string>
+    <string name="label_kategori">Kategori</string>
+    <string name="kategori_makanan">Makanan</string>
+    <string name="kategori_minuman">Minuman</string>
+    <string name="kategori_rumah">Kebutuhan Rumah</string>
+    <string name="kategori_lainnya">Lainnya</string>
+    <string name="label_penting">Tandai sebagai penting</string>
+    <string name="label_sudah_dibeli">Sudah dibeli</string>
+    <string name="btn_pilih_tanggal">Pilih tanggal</string>
+    <string name="btn_pilih_jam">Pilih jam</string>
+    <string name="btn_simpan">Simpan</string>
+    <string name="error_nama">Nama wajib diisi, maksimal 50 karakter</string>
+    <string name="error_harga">Harga tidak valid</string>
+    <string name="error_jumlah">Jumlah minimal 1</string>
+    <string name="toast_disimpan">Barang disimpan</string>
+
+    <!-- Detail -->
+    <string name="label_harga">Harga</string>
+    <string name="label_jumlah">Jumlah</string>
+    <string name="label_subtotal">Subtotal</string>
+    <string name="label_jadwal">Jadwal belanja</string>
+    <string name="label_status">Status</string>
+    <string name="label_catatan">Catatan</string>
+    <string name="status_sudah">Sudah dibeli</string>
+    <string name="status_belum">Belum dibeli</string>
+    <string name="jadwal_kosong">Belum dijadwalkan</string>
+    <string name="btn_bagikan">Bagikan</string>
+    <string name="btn_cari">Cari</string>
+    <string name="btn_telepon">Telepon</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="toast_tidak_ada_app">Tidak ada aplikasi yang bisa membuka aksi ini</string>
+    <string name="toast_tidak_ada_telepon">Nomor telepon toko belum diisi</string>
+    <string name="toast_disalin">Nama barang disalin</string>
+    <string name="share_chooser">Bagikan lewat</string>
+
+    <!-- Dialog -->
+    <string name="dialog_hapus_title">Hapus barang?</string>
+    <string name="dialog_hapus_message">\"%1$s\" akan dihapus dari daftar.</string>
+    <string name="dialog_hapus_dibeli_title">Hapus barang yang sudah dibeli?</string>
+    <string name="dialog_hapus_dibeli_message">Semua barang berstatus \"sudah dibeli\" akan dihapus.</string>
+    <string name="dialog_ya">Hapus</string>
+    <string name="dialog_batal">Batal</string>
+    <string name="toast_dihapus">%1$d barang dihapus</string>
+
+    <!-- About -->
+    <string name="about_deskripsi">CatatBelanja membantu mencatat daftar belanja harian: nama barang, harga, jumlah, kategori, dan jadwal belanja, lengkap dengan total yang harus dibayar.\n\nAplikasi ini dibuat untuk Tugas 1 mata kuliah Pemrograman Bergerak (IF702) Universitas Siber Asia, menerapkan materi sesi 1 sampai 5: layout dan resources, Activity dan Intent, testing dan debugging, serta user interaction.</string>
+    <string name="about_pembuat">Dibuat oleh: Wahyu Hidayat</string>
+    <string name="about_versi">Versi 1.0</string>
+    <string name="about_github_hint">Ketuk logo untuk membuka source code di GitHub</string>
+    <string name="github_url">https://github.com/</string>
+    <string name="cd_logo">Logo aplikasi</string>
+    <string name="cd_penting">Barang penting</string>
+</resources>

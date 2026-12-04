@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Options menu di app bar (Sesi 5: 4.3 Menus) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_hapus_dibeli"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/menu_hapus_dibeli"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_tentang"
+        android:title="@string/menu_tentang"
+        app:showAsAction="never" />
+</menu>

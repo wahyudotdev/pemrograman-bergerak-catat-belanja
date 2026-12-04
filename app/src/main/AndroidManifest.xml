@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sesi 3: setiap Activity wajib dideklarasikan di Manifest -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 11+ : deklarasi intent implisit yang dipakai agar resolveActivity() bekerja -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CatatBelanja">
+
+        <!-- Main activity: LAUNCHER -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CatatBelanja.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- parentActivityName = Up navigation (ancestral navigation) -->
+        <activity
+            android:name=".ui.FormActivity"
+            android:label="@string/title_form_tambah"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.DetailActivity"
+            android:label="@string/title_detail"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- AboutActivity juga bisa dibuka dari app lain lewat intent implisit (intent filter) -->
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="true"
+            android:label="@string/title_about"
+            android:parentActivityName=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="id.ac.unsia.catatbelanja.action.ABOUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

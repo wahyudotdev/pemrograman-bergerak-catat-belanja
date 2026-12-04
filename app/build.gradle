@@ -1,0 +1,40 @@
+// Module-level build file (Sesi 2: Gradle, Sesi 4: support libraries / AndroidX)
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'id.ac.unsia.catatbelanja'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "id.ac.unsia.catatbelanja"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // AndroidX = penerus Android Support Library (materi Sesi 4: 3.3)
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+
+    // Local unit test dengan JUnit (Sesi 4: 3.2 App testing)
+    testImplementation 'junit:junit:4.13.2'
+}
