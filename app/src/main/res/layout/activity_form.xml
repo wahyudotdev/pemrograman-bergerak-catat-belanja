@@ -1,187 +1,198 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ScrollView agar form tetap bisa digulir di layar kecil / landscape (Sesi 2: 1.3) -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".ui.FormActivity">
 
-    <LinearLayout
+    <include layout="@layout/app_bar" />
+
+    <ScrollView
+        android:id="@+id/scroll_content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/margin_medium">
-
-        <!-- Input controls (Sesi 5: 4.2) dengan inputType berbeda -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/layout_nama"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_nama">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edit_nama"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:imeOptions="actionNext"
-                android:inputType="textCapSentences"
-                android:maxLines="1" />
-        </com.google.android.material.textfield.TextInputLayout>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:padding="@dimen/margin_medium">
 
+            <!-- Input controls (Sesi 5: 4.2) dengan inputType berbeda -->
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layout_harga"
+                android:id="@+id/layout_nama"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:hint="@string/hint_harga">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_harga"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layout_jumlah"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_small"
-                android:layout_weight="1"
-                android:hint="@string/hint_jumlah">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_jumlah"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:text="1" />
-            </com.google.android.material.textfield.TextInputLayout>
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:text="@string/label_kategori"
-            android:textStyle="bold" />
-
-        <!-- RadioButton: pilih satu dari beberapa -->
-        <RadioGroup
-            android:id="@+id/radio_kategori"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:checkedButton="@id/radio_makanan">
-
-            <RadioButton
-                android:id="@+id/radio_makanan"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/kategori_makanan" />
-
-            <RadioButton
-                android:id="@+id/radio_minuman"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/kategori_minuman" />
-
-            <RadioButton
-                android:id="@+id/radio_rumah"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/kategori_rumah" />
-
-            <RadioButton
-                android:id="@+id/radio_lainnya"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/kategori_lainnya" />
-        </RadioGroup>
-
-        <!-- CheckBox dan Switch -->
-        <CheckBox
-            android:id="@+id/check_penting"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:text="@string/label_penting" />
-
-        <com.google.android.material.switchmaterial.SwitchMaterial
-            android:id="@+id/switch_dibeli"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/label_sudah_dibeli" />
-
-        <!-- Tombol pemicu DatePicker dan TimePicker (Sesi 5: 4.3 Pickers) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_tanggal"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/btn_pilih_tanggal" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_jam"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_small"
-                android:layout_weight="1"
-                android:text="@string/btn_pilih_jam" />
-        </LinearLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:hint="@string/hint_telepon">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edit_telepon"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="phone" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:hint="@string/hint_nama">
 
-        <!-- EditText multi baris -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
-            android:hint="@string/hint_catatan">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_nama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edit_catatan"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="top"
-                android:inputType="textMultiLine|textCapSentences"
-                android:minLines="3" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginTop="@dimen/margin_small"
+                android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/button_simpan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:text="@string/btn_simpan" />
-    </LinearLayout>
-</ScrollView>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layout_harga"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:hint="@string/hint_harga">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_harga"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layout_jumlah"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_small"
+                    android:layout_weight="1"
+                    android:hint="@string/hint_jumlah">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_jumlah"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:text="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="@string/label_kategori"
+                android:textStyle="bold" />
+
+            <!-- RadioButton: pilih satu dari beberapa -->
+            <RadioGroup
+                android:id="@+id/radio_kategori"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkedButton="@id/radio_makanan">
+
+                <RadioButton
+                    android:id="@+id/radio_makanan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/kategori_makanan" />
+
+                <RadioButton
+                    android:id="@+id/radio_minuman"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/kategori_minuman" />
+
+                <RadioButton
+                    android:id="@+id/radio_rumah"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/kategori_rumah" />
+
+                <RadioButton
+                    android:id="@+id/radio_lainnya"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/kategori_lainnya" />
+            </RadioGroup>
+
+            <!-- CheckBox dan Switch -->
+            <CheckBox
+                android:id="@+id/check_penting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:text="@string/label_penting" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switch_dibeli"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_sudah_dibeli" />
+
+            <!-- Tombol pemicu DatePicker dan TimePicker (Sesi 5: 4.3 Pickers) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_tanggal"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/btn_pilih_tanggal" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_jam"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_small"
+                    android:layout_weight="1"
+                    android:text="@string/btn_pilih_jam" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:hint="@string/hint_telepon">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_telepon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- EditText multi baris -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:hint="@string/hint_catatan">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_catatan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                android:id="@+id/button_simpan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="@string/btn_simpan" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -38,8 +38,12 @@ public class DetailActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SystemBarInsets.enableEdgeToEdge(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
+        setSupportActionBar(findViewById(R.id.toolbar));
+        SystemBarInsets.padTop(findViewById(R.id.app_bar));
+        SystemBarInsets.padBottom(findViewById(R.id.scroll_content));
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);

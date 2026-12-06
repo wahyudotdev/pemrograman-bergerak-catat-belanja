@@ -21,8 +21,12 @@ public class AboutActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SystemBarInsets.enableEdgeToEdge(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
+        setSupportActionBar(findViewById(R.id.toolbar));
+        SystemBarInsets.padTop(findViewById(R.id.app_bar));
+        SystemBarInsets.padBottom(findViewById(R.id.scroll_content));
         Log.d(TAG, "Dibuka dengan action: " + getIntent().getAction());
 
         if (getSupportActionBar() != null) {

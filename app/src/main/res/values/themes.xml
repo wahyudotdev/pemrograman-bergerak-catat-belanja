@@ -6,8 +6,6 @@
         <item name="colorSecondary">@color/amber_500</item>
         <item name="colorOnSecondary">@color/black</item>
         <item name="android:windowBackground">@color/screen_background</item>
-        <!-- Hindari konten tertutup system bar pada Android 15+ (edge-to-edge) -->
-        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
     </style>
 
     <style name="Theme.CatatBelanja.NoActionBar">

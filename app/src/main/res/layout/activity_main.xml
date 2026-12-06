@@ -13,6 +13,8 @@
         android:layout_height="match_parent">
 
         <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar"
+            android:background="?attr/colorPrimary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -69,6 +71,7 @@
 
             <!-- LinearLayout horizontal: total dan sisa yang belum dibayar -->
             <LinearLayout
+                android:id="@+id/bar_total"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/card_background"

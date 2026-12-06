@@ -52,8 +52,12 @@ public class FormActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SystemBarInsets.enableEdgeToEdge(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_form);
+        setSupportActionBar(findViewById(R.id.toolbar));
+        SystemBarInsets.padTop(findViewById(R.id.app_bar));
+        SystemBarInsets.padBottom(findViewById(R.id.scroll_content));
         Log.d(TAG, "onCreate");
 
         // Tombol Up di app bar (parent diatur di AndroidManifest)

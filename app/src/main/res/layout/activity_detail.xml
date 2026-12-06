@@ -1,148 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".ui.DetailActivity">
 
-    <!-- RelativeLayout: posisi view relatif terhadap view lain -->
-    <RelativeLayout
+    <include layout="@layout/app_bar" />
+
+    <ScrollView
+        android:id="@+id/scroll_content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/margin_medium">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-        <ImageView
-            android:id="@+id/image_penting"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_alignParentEnd="true"
-            android:contentDescription="@string/cd_penting"
-            android:src="@drawable/ic_star" />
-
-        <!-- Tekan lama nama untuk membuka floating context menu -->
-        <TextView
-            android:id="@+id/text_nama"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_toStartOf="@id/image_penting"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            tools:text="Beras 5 kg" />
-
-        <TextView
-            android:id="@+id/text_kategori"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/text_nama"
-            android:textColor="@color/green_700"
-            tools:text="Makanan" />
-
-        <TableLayout
-            android:id="@+id/table_info"
+        <!-- RelativeLayout: posisi view relatif terhadap view lain -->
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/text_kategori"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:stretchColumns="1">
+            android:padding="@dimen/margin_medium">
 
-            <TableRow>
-                <TextView android:text="@string/label_harga" android:textColor="@color/text_secondary" />
-                <TextView android:id="@+id/text_harga" android:gravity="end" tools:text="Rp 72.000" />
-            </TableRow>
-            <TableRow android:layout_marginTop="4dp">
-                <TextView android:text="@string/label_jumlah" android:textColor="@color/text_secondary" />
-                <TextView android:id="@+id/text_jumlah" android:gravity="end" tools:text="1" />
-            </TableRow>
-            <TableRow android:layout_marginTop="4dp">
-                <TextView android:text="@string/label_subtotal" android:textColor="@color/text_secondary" />
-                <TextView android:id="@+id/text_subtotal" android:gravity="end" android:textStyle="bold" tools:text="Rp 72.000" />
-            </TableRow>
-            <TableRow android:layout_marginTop="4dp">
-                <TextView android:text="@string/label_jadwal" android:textColor="@color/text_secondary" />
-                <TextView android:id="@+id/text_jadwal" android:gravity="end" tools:text="06/12/2026 10:00" />
-            </TableRow>
-            <TableRow android:layout_marginTop="4dp">
-                <TextView android:text="@string/label_status" android:textColor="@color/text_secondary" />
-                <TextView android:id="@+id/text_status" android:gravity="end" tools:text="Belum dibeli" />
-            </TableRow>
-        </TableLayout>
+            <ImageView
+                android:id="@+id/image_penting"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:contentDescription="@string/cd_penting"
+                android:src="@drawable/ic_star" />
 
-        <TextView
-            android:id="@+id/label_catatan"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/table_info"
-            android:layout_marginTop="@dimen/margin_medium"
-            android:text="@string/label_catatan"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/text_catatan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/label_catatan"
-            android:textColor="@color/text_secondary"
-            tools:text="Beli yang merek biasa" />
-
-        <!-- Tombol aksi: implicit intent -->
-        <LinearLayout
-            android:id="@+id/row_intent"
-            android:baselineAligned="false"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/text_catatan"
-            android:layout_marginTop="@dimen/margin_large"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_bagikan"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
+            <!-- Tekan lama nama untuk membuka floating context menu -->
+            <TextView
+                android:id="@+id/text_nama"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/btn_bagikan" />
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@id/image_penting"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                tools:text="Beras 5 kg" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_cari"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/text_kategori"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="4dp"
-                android:layout_weight="1"
-                android:text="@string/btn_cari" />
+                android:layout_below="@id/text_nama"
+                android:textColor="@color/green_700"
+                tools:text="Makanan" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_telepon"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
+            <TableLayout
+                android:id="@+id/table_info"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/btn_telepon" />
-        </LinearLayout>
+                android:layout_below="@id/text_kategori"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:stretchColumns="1">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/row_intent"
-            android:layout_marginTop="@dimen/margin_small"
-            android:orientation="horizontal">
+                <TableRow>
+                    <TextView android:text="@string/label_harga" android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/text_harga" android:gravity="end" tools:text="Rp 72.000" />
+                </TableRow>
+                <TableRow android:layout_marginTop="4dp">
+                    <TextView android:text="@string/label_jumlah" android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/text_jumlah" android:gravity="end" tools:text="1" />
+                </TableRow>
+                <TableRow android:layout_marginTop="4dp">
+                    <TextView android:text="@string/label_subtotal" android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/text_subtotal" android:gravity="end" android:textStyle="bold" tools:text="Rp 72.000" />
+                </TableRow>
+                <TableRow android:layout_marginTop="4dp">
+                    <TextView android:text="@string/label_jadwal" android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/text_jadwal" android:gravity="end" tools:text="06/12/2026 10:00" />
+                </TableRow>
+                <TableRow android:layout_marginTop="4dp">
+                    <TextView android:text="@string/label_status" android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/text_status" android:gravity="end" tools:text="Belum dibeli" />
+                </TableRow>
+            </TableLayout>
 
-            <Button
-                android:id="@+id/button_edit"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/label_catatan"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/btn_edit" />
+                android:layout_below="@id/table_info"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="@string/label_catatan"
+                android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/button_hapus"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/text_catatan"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_small"
-                android:layout_weight="1"
-                android:backgroundTint="#C62828"
-                android:text="@string/btn_hapus" />
-        </LinearLayout>
-    </RelativeLayout>
-</ScrollView>
+                android:layout_below="@id/label_catatan"
+                android:textColor="@color/text_secondary"
+                tools:text="Beli yang merek biasa" />
+
+            <!-- Tombol aksi: implicit intent -->
+            <LinearLayout
+                android:id="@+id/row_intent"
+                android:baselineAligned="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/text_catatan"
+                android:layout_marginTop="@dimen/margin_large"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_bagikan"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/btn_bagikan" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_cari"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_cari" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_telepon"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/btn_telepon" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/row_intent"
+                android:layout_marginTop="@dimen/margin_small"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/button_edit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/btn_edit" />
+
+                <Button
+                    android:id="@+id/button_hapus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_small"
+                    android:layout_weight="1"
+                    android:backgroundTint="#C62828"
+                    android:text="@string/btn_hapus" />
+            </LinearLayout>
+        </RelativeLayout>
+    </ScrollView>
+</LinearLayout>
